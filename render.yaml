@@ -10,7 +10,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/fraxhost/inkwell-server:5e4dabdcbfc97503cac8d2e94f91cf08e2fce3da
+      url: ghcr.io/jesseps120/inkwell-server:0dc398dbfb9270fe36f3e3c80145c53580eae140
       creds:
         fromRegistryCreds:
           name: ghcr-read-packages
@@ -33,7 +33,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/fraxhost/inkwell-server:5e4dabdcbfc97503cac8d2e94f91cf08e2fce3da
+      url: ghcr.io/jesseps120/inkwell-server:0dc398dbfb9270fe36f3e3c80145c53580eae140
       creds:
         fromRegistryCreds:
           name: ghcr-read-packages
