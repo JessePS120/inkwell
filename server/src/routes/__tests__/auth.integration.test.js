@@ -30,7 +30,7 @@ test("a newly registered user can log in with the same credentials", async () =>
 
   expect(loginRes.status).toBe(200);
   expect(loginRes.body.user.id).toBe(registerRes.body.user.id);
-  expect(loginRes.body.user.email).toBe("bob@example.com");
+  expect(loginRes.body.user).not.toHaveProperty("email");
   expect(loginRes.body.user).not.toHaveProperty("passwordHash");
   expect(loginRes.body.accessToken).toEqual(expect.any(String));
 

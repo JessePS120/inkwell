@@ -16,12 +16,6 @@ class InvalidCredentialsError extends Error {}
 const BCRYPT_COST_FACTOR = 10; // see Lecture 15 for the security tradeoff this number encodes
 const MIN_PASSWORD_LENGTH = 8;
 
-// The authenticated user's view of themselves: the public DTO plus their
-// own email. Never use this for other users (e.g. post authors).
-function toSelfUser(user) {
-  return { ...toPublicUser(user), email: user.email };
-}
-
 export const AuthService = {
   async register({ email, displayName, password }) {
     assertNonEmpty(email, "email", "MISSING_EMAIL");
@@ -51,9 +45,8 @@ export const AuthService = {
 
     const tokens = TokenService.issueTokens(user);
     // Lecture 22: return only the public fields (Lecture 16's DTO), never
-    // the database row, which includes passwordHash. The user's own email
-    // is added back here only: they are the one receiving it.
-    return { user: toSelfUser(user), ...tokens };
+    // the database row, which includes passwordHash and email.
+    return { user: toPublicUser(user), ...tokens };
   },
 
   async login({ email, password }) {
@@ -70,7 +63,7 @@ export const AuthService = {
     }
 
     const tokens = TokenService.issueTokens(user);
-    return { user: toSelfUser(user), ...tokens };
+    return { user: toPublicUser(user), ...tokens };
   },
 };
 
